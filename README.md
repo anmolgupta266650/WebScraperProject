@@ -1,87 +1,130 @@
-# 📰 WebScraperProject — News Headlines Scraper
+# WebScraperProject — News Headlines Scraper & Dashboard
 
-A Python web scraper that collects top headlines from **Hacker News**, **BBC News**, and **The Guardian**, saves them to a structured CSV dataset, and provides optional exploratory data analysis.
+A Python web scraper that collects top headlines from **Hacker News**, **BBC News**, and **The Guardian**, with a **beautiful web dashboard** to scrape, visualize, filter, and export data — all in your browser.
+
+![Python](https://img.shields.io/badge/Python-3.10+-blue?logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-Web_App-black?logo=flask)
+![BeautifulSoup](https://img.shields.io/badge/BeautifulSoup4-Scraper-green)
+![Chart.js](https://img.shields.io/badge/Chart.js-Visualizations-orange?logo=chartdotjs)
 
 ---
 
-## 🗂 Project Structure
+## Quick Start (Run from GitHub)
+
+**Clone and run in 4 commands:**
+
+```bash
+# 1. Clone the repo
+git clone https://github.com/anmolgupta266650/WebScraperProject.git
+cd WebScraperProject
+
+# 2. Create virtual environment
+python -m venv venv
+
+# 3. Activate it
+# Windows:
+venv\Scripts\activate
+# macOS/Linux:
+source venv/bin/activate
+
+# 4. Install dependencies & run
+pip install -r requirements.txt
+python app.py
+```
+
+Then open **http://127.0.0.1:5000** in your browser!
+
+---
+
+## Features
+
+| Feature | Description |
+|---------|-------------|
+| **One-Click Scraping** | Hit "Scrape Now" to fetch live headlines from 3 sources |
+| **Interactive Dashboard** | Dark-themed UI with glassmorphism cards & smooth animations |
+| **Charts & Analytics** | Source distribution (doughnut) + word frequency (bar chart) |
+| **Filter by Source** | Toggle between All, Hacker News, BBC News, The Guardian |
+| **CSV Export** | Download the full dataset as a CSV file |
+| **CLI Mode** | Run `python scraper.py` for command-line scraping |
+
+---
+
+## Project Structure
 
 ```
 WebScraperProject/
-├── README.md              # You are here
-├── requirements.txt       # Python dependencies
+├── app.py                 # Flask web server (dashboard)
 ├── scraper.py             # Main scraping logic
 ├── utils.py               # Helper functions (cleaning, saving)
+├── requirements.txt       # Python dependencies
+├── README.md              # You are here
+│
+├── templates/
+│   └── index.html         # Dashboard HTML
+├── static/
+│   ├── css/style.css      # Dark theme styling
+│   └── js/app.js          # Charts, filtering, animations
+│
 ├── data/
-│   └── headlines.csv      # Output dataset (generated after running)
+│   └── headlines.csv      # Output dataset (generated after scraping)
 ├── notebooks/
-│   └── analysis.ipynb     # EDA & visualization notebook
+│   └── analysis.ipynb     # Optional: EDA & visualization
 └── demo_video/            # Folder for LinkedIn demo recording
 ```
 
 ---
 
-## ⚙️ Setup
+## Usage
 
-### 1. Clone the Repository
-
-```bash
-git clone <your-repo-url>
-cd WebScraperProject
-```
-
-### 2. Create a Virtual Environment
+### Web Dashboard (Recommended)
 
 ```bash
-python -m venv venv
-
-# Windows
-venv\Scripts\activate
-
-# macOS / Linux
-source venv/bin/activate
+python app.py
 ```
 
-### 3. Install Dependencies
+Opens a local server at `http://127.0.0.1:5000` with:
+- **Stats cards** — total headlines, sources, avg character/word count
+- **Charts** — source distribution + top 15 words
+- **Headlines table** — filterable, with clickable article links
+- **Download button** — export to CSV
 
-```bash
-pip install -r requirements.txt
-```
-
----
-
-## 🚀 Usage
-
-### Run the Scraper
+### Command-Line Only
 
 ```bash
 python scraper.py
 ```
 
-This will:
-1. Fetch headlines from three news sources
-2. Clean and deduplicate the results
-3. Save everything to `data/headlines.csv`
+Scrapes headlines and saves directly to `data/headlines.csv`.
 
 **Sample output:**
-
 ```
-🚀 Starting Web Scraper...
+>> Starting Web Scraper...
 
-🔍 Scraping Hacker News...
-📰 Hacker News: found 30 headlines
-🔍 Scraping BBC News...
-📰 BBC News: found 22 headlines
-🔍 Scraping The Guardian...
-📰 The Guardian: found 18 headlines
+>> Scraping Hacker News...
+[+] Hacker News: found 28 headlines
+>> Scraping BBC News...
+[+] BBC News: found 41 headlines
+>> Scraping The Guardian...
+[+] The Guardian: found 155 headlines
 
-📊 Total headlines collected: 70
-✅ Saved 70 records to data/headlines.csv
+>> Total headlines collected: 224
+[OK] Saved 224 records to data/headlines.csv
 
-✨ Done!
+>> Done!
 ```
 
-### Output Format
+### Jupyter Notebook (Optional)
+
+```bash
+pip install jupyter
+jupyter notebook notebooks/analysis.ipynb
+```
+
+Includes word clouds, frequency plots, and length analysis.
+
+---
+
+## Output Format
 
 The CSV file contains three columns:
 
@@ -93,35 +136,34 @@ The CSV file contains three columns:
 
 ---
 
-## 📊 Optional Analysis
+## Tech Stack
 
-Open `notebooks/analysis.ipynb` in Jupyter to explore the scraped data:
-
-```bash
-jupyter notebook notebooks/analysis.ipynb
-```
-
-The notebook includes:
-- Headline count by source
-- Word frequency analysis
-- Bar charts and word clouds
-
----
-
-## 🛠 Tech Stack
-
-| Tool             | Purpose                  |
-|------------------|--------------------------|
-| `requests`       | HTTP requests            |
-| `beautifulsoup4` | HTML parsing             |
-| `pandas`         | Data manipulation & CSV  |
-| `matplotlib`     | Visualization            |
-| `wordcloud`      | Word cloud generation    |
-| `lxml`           | Fast HTML parser backend |
+| Tool             | Purpose                     |
+|------------------|-----------------------------|
+| `Flask`          | Web server & API            |
+| `requests`       | HTTP requests               |
+| `beautifulsoup4` | HTML parsing                |
+| `pandas`         | Data manipulation & CSV     |
+| `Chart.js`       | Browser-based charts        |
+| `matplotlib`     | Notebook visualization      |
+| `wordcloud`      | Word cloud generation       |
+| `lxml`           | Fast HTML parser backend    |
 
 ---
 
-## 📌 Notes
+## API Endpoints
+
+| Method | Endpoint          | Description                          |
+|--------|-------------------|--------------------------------------|
+| GET    | `/`               | Dashboard page                       |
+| POST   | `/api/scrape`     | Trigger scraping, returns JSON       |
+| GET    | `/api/headlines`  | Get headlines (optional `?source=`)  |
+| GET    | `/api/stats`      | Get statistics & word frequencies    |
+| GET    | `/api/download`   | Download CSV file                    |
+
+---
+
+## Notes
 
 - The scraper includes a **1-second polite delay** between requests to avoid overloading servers.
 - A realistic **User-Agent header** is used to mimic browser requests.
@@ -130,6 +172,6 @@ The notebook includes:
 
 ---
 
-## 📄 License
+## License
 
 This project is for educational and portfolio purposes.
