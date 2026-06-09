@@ -1,0 +1,2 @@
+# This directory stores scraped output files.
+# headlines.csv will be generated here after running scraper.py

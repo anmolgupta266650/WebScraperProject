@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="News Headlines Scraper Dashboard — Scrape, visualize, and analyze headlines from Hacker News, BBC News, and The Guardian in real time.">
+  <title>News Scraper Dashboard</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- ─── Navigation ─────────────────────────────────────────────────────── -->
+
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-brand">
+        <div class="nav-logo">N</div>
+        <div class="nav-title">News<span>Scraper</span></div>
+      </div>
+      <div class="nav-actions">
+        <button class="btn btn-ghost" onclick="downloadCSV()" id="downloadBtn">
+          <span class="btn-icon">&#8615;</span>
+          <span>Export CSV</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ─── Hero ───────────────────────────────────────────────────────────── -->
+
+  <section class="hero">
+    <div class="container">
+      <h1 class="hero-title">
+        Scrape & Analyze<br>
+        <span class="gradient-text">News Headlines</span>
+      </h1>
+      <p class="hero-subtitle">
+        Fetch the latest headlines from Hacker News, BBC News, and The Guardian.
+        Visualize trends, analyze word frequencies, and export your dataset — all in one click.
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="scrapeBtn" onclick="startScrape()">
+          <span class="spinner"></span>
+          <span class="btn-text">&#9889; Scrape Now</span>
+        </button>
+        <button class="btn btn-secondary" onclick="downloadCSV()">
+          <span class="btn-icon">&#128190;</span>
+          <span>Download Dataset</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Stats Cards ────────────────────────────────────────────────────── -->
+
+  <section class="container">
+    <div class="stats-grid">
+      <div class="stat-card fade-in">
+        <div class="stat-icon">&#128240;</div>
+        <div class="stat-value" id="statTotal">0</div>
+        <div class="stat-label">Total Headlines</div>
+      </div>
+      <div class="stat-card fade-in">
+        <div class="stat-icon">&#127760;</div>
+        <div class="stat-value" id="statSources">0</div>
+        <div class="stat-label">News Sources</div>
+      </div>
+      <div class="stat-card fade-in">
+        <div class="stat-icon">&#128196;</div>
+        <div class="stat-value" id="statAvgLength">0</div>
+        <div class="stat-label">Avg. Characters</div>
+      </div>
+      <div class="stat-card fade-in">
+        <div class="stat-icon">&#128172;</div>
+        <div class="stat-value" id="statAvgWords">0</div>
+        <div class="stat-label">Avg. Words</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Charts ─────────────────────────────────────────────────────────── -->
+
+  <section class="container section">
+    <div class="section-header">
+      <h2 class="section-title">
+        <span class="dot"></span>
+        Analytics
+      </h2>
+    </div>
+    <div class="charts-grid">
+      <div class="chart-card fade-in">
+        <div class="chart-title">
+          <span class="dot"></span>
+          Source Distribution
+        </div>
+        <div class="chart-container">
+          <canvas id="sourceChart"></canvas>
+        </div>
+      </div>
+      <div class="chart-card fade-in">
+        <div class="chart-title">
+          <span class="dot"></span>
+          Top 15 Words
+        </div>
+        <div class="chart-container" style="height: 400px;">
+          <canvas id="wordsChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Headlines Table ────────────────────────────────────────────────── -->
+
+  <section class="container section">
+    <div class="section-header">
+      <h2 class="section-title">
+        <span class="dot"></span>
+        Headlines
+        <span class="count-badge" id="headlineCount">0</span>
+      </h2>
+      <div class="filter-tabs" id="filterTabs">
+        <button class="filter-tab active" onclick="filterBySource('', this)">All</button>
+        <button class="filter-tab" onclick="filterBySource('Hacker News', this)">Hacker News</button>
+        <button class="filter-tab" onclick="filterBySource('BBC News', this)">BBC News</button>
+        <button class="filter-tab" onclick="filterBySource('The Guardian', this)">The Guardian</button>
+      </div>
+    </div>
+    <div class="table-wrapper">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 50px;">#</th>
+              <th>Headline</th>
+              <th style="width: 150px;">Source</th>
+              <th style="width: 100px;">Link</th>
+            </tr>
+          </thead>
+          <tbody id="headlinesBody">
+            <tr>
+              <td colspan="4">
+                <div class="empty-state">
+                  <div class="empty-state-icon">&#128240;</div>
+                  <div class="empty-state-text">No headlines yet</div>
+                  <div class="empty-state-sub">Click "Scrape Now" to fetch the latest news headlines</div>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Footer ─────────────────────────────────────────────────────────── -->
+
+  <footer class="footer">
+    <div class="container">
+      <p>
+        Web Scraper Dashboard &mdash; Built with
+        <a href="https://flask.palletsprojects.com/" target="_blank">Flask</a>,
+        <a href="https://www.crummy.com/software/BeautifulSoup/" target="_blank">BeautifulSoup</a> &amp;
+        <a href="https://www.chartjs.org/" target="_blank">Chart.js</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- ─── Toast Container ────────────────────────────────────────────────── -->
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ─── Scripts ────────────────────────────────────────────────────────── -->
+
+  <script src="/static/js/app.js"></script>
+
+</body>
+</html>
